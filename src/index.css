@@ -161,3 +161,142 @@ body {
     padding: 35px 22px;
   }
 }
+
+
+/* Ecrã de instruções */
+
+.instructions-screen {
+  min-height: 100vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+
+  padding: 45px 20px;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 20%,
+      #42677b 0%,
+      #263f50 45%,
+      #152431 100%
+    );
+}
+
+.instructions-panel {
+  max-width: 850px;
+  padding: 40px;
+}
+
+/* Título */
+
+.instructions-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.instructions-heading h1 {
+  margin: 10px 0;
+  font-size: clamp(30px, 5vw, 45px);
+}
+
+.instructions-heading > p:last-child {
+  color: #b6c4ce;
+}
+
+/* Secções */
+
+.instructions-section {
+  margin-bottom: 32px;
+}
+
+.instructions-section h2 {
+  margin-bottom: 18px;
+  font-size: 21px;
+}
+
+/* Cartões dos controlos */
+
+.control-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.control-card {
+  padding: 18px;
+
+  background-color: rgba(225, 222, 207, 0.06);
+  border: 1px solid rgba(225, 222, 207, 0.16);
+  border-radius: 12px;
+}
+
+.control-card h3 {
+  margin-top: 20px;
+  color: #e6d9bb;
+}
+
+.control-card p {
+  color: #b6c4ce;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Espaço reservado para ilustrações */
+
+.art-placeholder {
+  min-height: 150px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 15px;
+
+  background-color: #293e4d;
+  border: 1px dashed #829aa6;
+  border-radius: 8px;
+
+  color: #b6c4ce;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* Controlos do teclado */
+
+.keyboard-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+
+  padding: 22px;
+
+  background-color: rgba(225, 222, 207, 0.06);
+  border: 1px solid rgba(225, 222, 207, 0.2);
+  border-radius: 20px;
+}
+
+.key {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  min-height: 55px;
+  padding: 12px;
+
+  background-color: rgba(225, 222, 207, 0.09);
+  border: 1px solid rgba(225, 222, 207, 0.16);
+  border-radius: 30px;
+
+  color: #cbd6da;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* Ecrãs pequenos */
+
+@media (max-width: 600px) {
+  .keyboard-controls {
+    grid-template-columns: 1fr;
+  }
+}
