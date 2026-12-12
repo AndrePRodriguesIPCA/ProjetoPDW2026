@@ -1,35 +1,26 @@
-import { Link, Route, Routes } from "react-router"
-import Inicio from "./pages/Inicio"
-import Jogo from "./pages/Jogo"
-import Ranking from "./pages/Ranking"
-import Definicoes from "./pages/Definicoes"
-import ComoJogar from "./pages/ComoJogar"
+import { Routes, Route } from 'react-router'
 
-export default function App() {
+import Inicio from './pages/Inicio.jsx'
+import ComoJogar from './pages/ComoJogar.jsx'
+import Definicoes from './pages/Definicoes.jsx'
+import Jogo from './pages/Jogo.jsx'
+import Ranking from './pages/Ranking.jsx'
+
+function App() {
   return (
-    <>
-      <header>
-        <h1>Delta Glide</h1>
+    <Routes>
+      <Route path="/" element={<Inicio />} />
+      <Route path="/como-jogar" element={<ComoJogar />} />
+      <Route path="/definicoes" element={<Definicoes />} />
+      <Route path="/jogo" element={<Jogo />} />
+      <Route path="/ranking" element={<Ranking />} />
 
-        <nav>
-          <Link to="/">Início</Link>
-          <Link to="/jogo">Jogo</Link>
-          <Link to="/ranking">Ranking</Link>
-          <Link to="/definicoes">Definições</Link>
-          <Link to="/como-jogar">Como Jogar</Link>
-        </nav>
-      </header>
-
-      <main>
-        <Routes>
-          <Route path="/" element={<Inicio />} />
-          <Route path="/jogo" element={<Jogo />} />
-          <Route path="/ranking" element={<Ranking />} />
-          <Route path="/definicoes" element={<Definicoes />} />
-          <Route path="/como-jogar" element={<ComoJogar />} />
-          <Route path="*" element={<h1>404 - Página não encontrada</h1>} />
-        </Routes>
-      </main>
-    </>
-  );
+      <Route
+        path="*"
+        element={<h1>Página não encontrada</h1>}
+      />
+    </Routes>
+  )
 }
+
+export default App
