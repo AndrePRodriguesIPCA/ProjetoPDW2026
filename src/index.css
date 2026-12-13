@@ -300,3 +300,145 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* Ecrã de definições */
+
+.settings-screen {
+  min-height: 100vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+
+  padding: 45px 20px;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 20%,
+      #42677b 0%,
+      #263f50 45%,
+      #152431 100%
+    );
+}
+
+.settings-panel {
+  max-width: 650px;
+  padding: 40px;
+}
+
+/* Título */
+
+.settings-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.settings-heading h1 {
+  margin: 10px 0;
+  font-size: clamp(30px, 5vw, 45px);
+}
+
+/* Secções */
+
+.settings-section {
+  margin-bottom: 32px;
+}
+
+.settings-section h2 {
+  margin-bottom: 18px;
+  font-size: 21px;
+}
+
+/* Escolha do modo de controlo */
+
+.mode-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.mode-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+
+  padding: 25px 15px;
+
+  background-color: rgba(225, 222, 207, 0.06);
+  border: 1px solid rgba(225, 222, 207, 0.2);
+  border-radius: 14px;
+
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.mode-option:hover {
+  background-color: rgba(225, 222, 207, 0.12);
+}
+
+.mode-option.selected {
+  background-color: rgba(82, 127, 145, 0.2);
+  border-color: #527f91;
+}
+
+.mode-option span {
+  font-size: 17px;
+  font-weight: bold;
+}
+
+.mode-option small {
+  color: #b6c4ce;
+  font-size: 12px;
+}
+
+.mode-option input {
+  accent-color: #82b4c4;
+  width: 18px;
+  height: 18px;
+}
+
+/* Controlos de volume */
+
+.volume-control {
+  margin-bottom: 25px;
+}
+
+.volume-control label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 12px;
+  color: #cbd6da;
+  font-size: 14px;
+}
+
+.volume-control strong {
+  color: #e6d9bb;
+}
+
+.volume-control input {
+  width: 100%;
+  accent-color: #7195a1;
+  cursor: pointer;
+}
+
+/* Ecrãs pequenos */
+
+@media (max-width: 600px) {
+  .settings-panel {
+    padding: 25px 20px;
+  }
+
+  .mode-options {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mode-option p {
+  margin: 0;
+  color: #b6c4ce;
+  font-size: 12px;
+}

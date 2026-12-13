@@ -1,8 +1,11 @@
 
 import GameButton from '../components/GameButton.jsx'
 import Panel from '../components/Panel.jsx'
+import { useGameSettings } from '../context/GameSettingsContext.jsx'
 
 function Inicio() {
+  const { controlMode } = useGameSettings()
+
   return (
     <main className="home-screen">
 
@@ -42,7 +45,7 @@ function Inicio() {
         </nav>
 
         <p className="control-info">
-          Modo de controlo configurável nas definições
+          Modo de controlo: {controlMode === 'camera' ? 'Câmara' : 'Teclado'}
         </p>
 
       </Panel>
