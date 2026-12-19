@@ -45,7 +45,7 @@ function Inicio() {
         </nav>
 
         <p className="control-info">
-          Modo de controlo: {controlMode === 'camera' ? 'Câmara' : 'Teclado'}
+          <b>Modo de controlo: {controlMode === 'camera' ? 'Câmara' : 'Teclado'}</b>
         </p>
 
       </Panel>

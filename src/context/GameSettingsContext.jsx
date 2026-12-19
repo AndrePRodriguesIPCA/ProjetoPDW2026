@@ -1,17 +1,47 @@
-
-import { createContext, useContext, useState } from 'react'
-
+import {
+  createContext,
+  useContext,
+  useState,
+  useEffect
+} from 'react'
 
 const GameSettingsContext = createContext(null)
 
-
 export function GameSettingsProvider({ children }) {
 
-  const [controlMode, setControlMode] = useState('camera')
+  const [controlMode, setControlMode] = useState(() => {
+    const savedMode = localStorage.getItem('controlMode')
 
-  const [musicVolume, setMusicVolume] = useState(70)
+    if (savedMode === 'camera' || savedMode === 'keyboard') {
+      return savedMode
+    }
 
-  const [effectsVolume, setEffectsVolume] = useState(80)
+    return 'camera'
+  })
+
+  const [musicVolume, setMusicVolume] = useState(() => {
+    const savedVolume = localStorage.getItem('musicVolume')
+
+    return savedVolume !== null ? Number(savedVolume) : 70
+  })
+
+  const [effectsVolume, setEffectsVolume] = useState(() => {
+    const savedVolume = localStorage.getItem('effectsVolume')
+
+    return savedVolume !== null ? Number(savedVolume) : 85
+  })
+
+  useEffect(() => {
+    localStorage.setItem('controlMode', controlMode)
+  }, [controlMode])
+
+  useEffect(() => {
+    localStorage.setItem('musicVolume', musicVolume)
+  }, [musicVolume])
+
+  useEffect(() => {
+    localStorage.setItem('effectsVolume', effectsVolume)
+  }, [effectsVolume])
 
   const settings = {
     controlMode,
@@ -29,12 +59,13 @@ export function GameSettingsProvider({ children }) {
   )
 }
 
+
 export function useGameSettings() {
   const context = useContext(GameSettingsContext)
 
   if (!context) {
     throw new Error(
-      'useGameSettings deve ser utilizado dentro de GameSettingsProvider'
+      'useGameSettings must be used within a GameSettingsProvider'
     )
   }
 
