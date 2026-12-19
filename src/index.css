@@ -442,3 +442,119 @@ body {
   color: #b6c4ce;
   font-size: 12px;
 }
+
+/* Jogo */
+
+.game-flow-screen {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 20px;
+}
+
+.game-flow-content {
+  width: 100%;
+  max-width: 900px;
+  text-align: center;
+}
+
+.game-flow-panel {
+  width: 100%;
+  max-width: 700px;
+  text-align: center;
+  padding: 35px;
+}
+
+.game-flow-actions {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.game-flow-button {
+  border: none;
+  border-radius: 12px;
+  padding: 13px 22px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.game-flow-button--primary {
+  background-color: #d7ad72;
+  color: #152431;
+}
+
+.game-flow-button--secondary {
+  background-color: #344b5c;
+  color: #f5f0e5;
+}
+
+.game-flow-button:hover {
+  opacity: 0.85;
+}
+
+.game-flow-note {
+  margin-top: 25px;
+  opacity: 0.75;
+  font-size: 14px;
+}
+
+.game-flow-hud {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.game-flow-hud-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px;
+  background-color: #263d4e;
+  border-radius: 14px;
+}
+
+.game-flow-hud-item span {
+  font-size: 12px;
+  opacity: 0.7;
+  font-weight: bold;
+}
+
+.game-flow-hud-item strong {
+  font-size: 20px;
+}
+
+.game-flow-scene {
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-radius: 18px;
+  background: linear-gradient(
+    to bottom,
+    #91b6c4 0%,
+    #d8dfd3 65%,
+    #6b9478 66%,
+    #29483f 100%
+  );
+  color: #152431;
+  padding: 20px;
+}
+
+@media (max-width: 600px) {
+  .game-flow-hud {
+    grid-template-columns: 1fr;
+  }
+
+  .game-flow-panel {
+    padding: 25px 18px;
+  }
+}
