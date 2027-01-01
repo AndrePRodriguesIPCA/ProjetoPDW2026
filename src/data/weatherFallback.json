@@ -1,0 +1,13 @@
+{
+  "temperature": 16,
+  "windSpeed": 12,
+  "windDirection": 270,
+  "windGusts": 20,
+  "precipitation": 0.2,
+  "visibility": 8000,
+  "shortwaveRadiation": 350,
+  "cape": 450,
+  "isDay": 1,
+  "cloudCover": 30,
+  "weatherCode": 2
+}
