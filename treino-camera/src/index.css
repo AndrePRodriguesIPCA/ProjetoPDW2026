@@ -1,0 +1,444 @@
+
+/* Configurações gerais */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background-color: #152431;
+  color: #f5f0e5;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Ecrã inicial */
+
+.home-screen {
+  min-height: 100vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 40px 20px;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 35%,
+      #42677b 0%,
+      #263f50 45%,
+      #152431 100%
+    );
+}
+
+/* Painel principal */
+
+.game-panel {
+  width: 100%;
+  border-radius: 18px;
+}
+
+.home-panel {
+  max-width: 480px;
+  padding: 45px 40px;
+
+  text-align: center;
+
+  background-color: rgba(17, 34, 47, 0.88);
+  border: 1px solid rgba(226, 218, 198, 0.25);
+
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.25);
+}
+
+/* Título */
+
+.game-logo {
+  margin-bottom: 35px;
+}
+
+.game-subtitle {
+  margin: 0 0 12px;
+
+  color: #c4b998;
+
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.game-logo h1 {
+  margin: 0;
+
+  color: #f2e8d2;
+
+  font-size: clamp(38px, 8vw, 55px);
+  letter-spacing: 3px;
+}
+
+.game-tagline {
+  margin: 12px 0 0;
+
+  color: #b7c8ce;
+  font-size: 14px;
+}
+
+/* Botões do menu */
+
+.main-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.game-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  min-height: 52px;
+  padding: 14px 20px;
+
+  border: 1px solid transparent;
+  border-radius: 8px;
+
+  color: #f5f0e5;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+
+  text-decoration: none;
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+/* Botão principal */
+
+.game-button--primary {
+  background-color: #527f91;
+  border-color: #7195a1;
+}
+
+.game-button--primary:hover {
+  background-color: #6596a8;
+  transform: translateY(-2px);
+}
+
+/* Restantes botões */
+
+.game-button--secondary {
+  background-color: rgba(225, 222, 207, 0.08);
+  border-color: rgba(225, 222, 207, 0.2);
+}
+
+.game-button--secondary:hover {
+  background-color: rgba(225, 222, 207, 0.18);
+  border-color: #b9c9c7;
+}
+
+/* Informação inferior */
+
+.control-info {
+  margin: 28px 0 0;
+
+  color: #9daeb5;
+  font-size: 11px;
+}
+
+/* Utilização em ecrãs pequenos */
+
+@media (max-width: 480px) {
+  .home-panel {
+    padding: 35px 22px;
+  }
+}
+
+
+/* Ecrã de instruções */
+
+.instructions-screen {
+  min-height: 100vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+
+  padding: 45px 20px;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 20%,
+      #42677b 0%,
+      #263f50 45%,
+      #152431 100%
+    );
+}
+
+.instructions-panel {
+  max-width: 850px;
+  padding: 40px;
+}
+
+/* Título */
+
+.instructions-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.instructions-heading h1 {
+  margin: 10px 0;
+  font-size: clamp(30px, 5vw, 45px);
+}
+
+.instructions-heading > p:last-child {
+  color: #b6c4ce;
+}
+
+/* Secções */
+
+.instructions-section {
+  margin-bottom: 32px;
+}
+
+.instructions-section h2 {
+  margin-bottom: 18px;
+  font-size: 21px;
+}
+
+/* Cartões dos controlos */
+
+.control-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.control-card {
+  padding: 18px;
+
+  background-color: rgba(225, 222, 207, 0.06);
+  border: 1px solid rgba(225, 222, 207, 0.16);
+  border-radius: 12px;
+}
+
+.control-card h3 {
+  margin-top: 20px;
+  color: #e6d9bb;
+}
+
+.control-card p {
+  color: #b6c4ce;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Espaço reservado para ilustrações */
+
+.art-placeholder {
+  min-height: 150px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 15px;
+
+  background-color: #293e4d;
+  border: 1px dashed #829aa6;
+  border-radius: 8px;
+
+  color: #b6c4ce;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* Controlos do teclado */
+
+.keyboard-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+
+  padding: 22px;
+
+  background-color: rgba(225, 222, 207, 0.06);
+  border: 1px solid rgba(225, 222, 207, 0.2);
+  border-radius: 20px;
+}
+
+.key {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  min-height: 55px;
+  padding: 12px;
+
+  background-color: rgba(225, 222, 207, 0.09);
+  border: 1px solid rgba(225, 222, 207, 0.16);
+  border-radius: 30px;
+
+  color: #cbd6da;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* Ecrãs pequenos */
+
+@media (max-width: 600px) {
+  .keyboard-controls {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* Ecrã de definições */
+
+.settings-screen {
+  min-height: 100vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+
+  padding: 45px 20px;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 20%,
+      #42677b 0%,
+      #263f50 45%,
+      #152431 100%
+    );
+}
+
+.settings-panel {
+  max-width: 650px;
+  padding: 40px;
+}
+
+/* Título */
+
+.settings-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.settings-heading h1 {
+  margin: 10px 0;
+  font-size: clamp(30px, 5vw, 45px);
+}
+
+/* Secções */
+
+.settings-section {
+  margin-bottom: 32px;
+}
+
+.settings-section h2 {
+  margin-bottom: 18px;
+  font-size: 21px;
+}
+
+/* Escolha do modo de controlo */
+
+.mode-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.mode-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+
+  padding: 25px 15px;
+
+  background-color: rgba(225, 222, 207, 0.06);
+  border: 1px solid rgba(225, 222, 207, 0.2);
+  border-radius: 14px;
+
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.mode-option:hover {
+  background-color: rgba(225, 222, 207, 0.12);
+}
+
+.mode-option.selected {
+  background-color: rgba(82, 127, 145, 0.2);
+  border-color: #527f91;
+}
+
+.mode-option span {
+  font-size: 17px;
+  font-weight: bold;
+}
+
+.mode-option small {
+  color: #b6c4ce;
+  font-size: 12px;
+}
+
+.mode-option input {
+  accent-color: #82b4c4;
+  width: 18px;
+  height: 18px;
+}
+
+/* Controlos de volume */
+
+.volume-control {
+  margin-bottom: 25px;
+}
+
+.volume-control label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 12px;
+  color: #cbd6da;
+  font-size: 14px;
+}
+
+.volume-control strong {
+  color: #e6d9bb;
+}
+
+.volume-control input {
+  width: 100%;
+  accent-color: #7195a1;
+  cursor: pointer;
+}
+
+/* Ecrãs pequenos */
+
+@media (max-width: 600px) {
+  .settings-panel {
+    padding: 25px 20px;
+  }
+
+  .mode-options {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mode-option p {
+  margin: 0;
+  color: #b6c4ce;
+  font-size: 12px;
+}
