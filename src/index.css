@@ -609,3 +609,69 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* Cenario temporario */
+
+.game-flow-hud {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.flight-scene {
+  position: relative;
+  overflow: hidden;
+  min-height: 320px;
+}
+
+.flight-world {
+  position: absolute;
+  inset: -25px;
+  background: linear-gradient(
+    to bottom,
+    #91b6c4 0%,
+    #d8dfd3 65%,
+    #6b9478 66%,
+    #29483f 100%
+  );
+  transition: transform 0.08s linear;
+}
+
+.flight-sun {
+  position: absolute;
+  top: 15%;
+  right: 18%;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background-color: #f3d48b;
+}
+
+.flight-ground {
+  position: absolute;
+  bottom: -35%;
+  left: -10%;
+  width: 120%;
+  height: 60%;
+  border-radius: 50% 50% 0 0;
+  background-color: #507b60;
+}
+
+.flight-scene-label {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  color: #152431;
+}
+
+.flight-controls-help {
+  font-size: 13px;
+  opacity: 0.8;
+  text-align: center;
+  margin-top: 15px;
+}
+
+@media (max-width: 700px) {
+  .game-flow-hud {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

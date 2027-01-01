@@ -1,13 +1,53 @@
-import { useState, useEffect } from 'react'
+
+import { useState, useEffect, useRef } from 'react'
 import GameButton from '../components/GameButton.jsx'
 import Panel from '../components/Panel.jsx'
 import { useGameSettings } from '../context/GameSettingsContext.jsx'
 import { getRandomFlightLocation } from '../data/flightLocations.js'
 import { getWeather } from '../services/weatherService.js'
 
+//fase de jogo correspondente ao tempo decorrido
+function getFlightPhase(elapsedTime) {
+  if (elapsedTime < 30) {
+    return {
+      name: 'Descolagem',
+      allowLateral: false
+    }
+  }
+
+  if (elapsedTime < 120) {
+    return {
+      name: 'Voo normal 1',
+      allowLateral: true
+    }
+  }
+
+  if (elapsedTime < 180) {
+    return {
+      name: 'Desfiladeiro',
+      allowLateral: false
+    }
+  }
+
+  if (elapsedTime < 270) {
+    return {
+      name: 'Voo normal 2',
+      allowLateral: true
+    }
+  }
+
+  return {
+    name: 'Aterragem',
+    allowLateral: false
+  }
+}
+
+
 function Jogo() {
+  // ESTADO DOS ECRÃS
   const [estadoJogo, setEstadoJogo] = useState('preparacao')
 
+  // LOCALIZAÇÃO E METEOROLOGIA
   const [location, setLocation] = useState(null)
   const [weather, setWeather] = useState(null)
 
@@ -16,10 +56,41 @@ function Jogo() {
 
   const [locationRequest, setLocationRequest] = useState(0)
 
+  // ESTADO DO VOO
+  const [remainingTime, setRemainingTime] = useState(300)
+  const [score, setScore] = useState(0)
+
+  const [direction, setDirection] = useState(0)
+  const [altitude, setAltitude] = useState(0)
+
+  //quais as teclas que estão pressionadas.
+  const pressedKeys = useRef({})
+
   const { controlMode } = useGameSettings()
 
-  const modoTexto =
-    controlMode === 'keyboard' ? 'Teclado' : 'Câmara (a integrar)'
+  const elapsedTime = 300 - remainingTime
+  const currentPhase = getFlightPhase(elapsedTime)
+
+  const minutes = Math.floor(remainingTime / 60)
+    .toString()
+    .padStart(2, '0')
+
+  const seconds = (remainingTime % 60)
+    .toString()
+    .padStart(2, '0')
+
+  const formattedTime = `${minutes}:${seconds}`
+
+  const directionText =
+    direction < -4 ? 'Esquerda' :
+    direction > 4 ? 'Direita' :
+    'Centro'
+
+  const altitudeText =
+    altitude > 4 ? 'A subir' :
+    altitude < -4 ? 'A descer' :
+    'Estável'
+
 
   // 1. OBTER UMA LOCALIZAÇÃO ALEATÓRIA
   useEffect(() => {
@@ -60,7 +131,7 @@ function Jogo() {
   }, [locationRequest])
 
 
-  // 2. OBTER A METEOROLOGIA DA LOCALIZAÇÃO
+  // 2. OBTER A METEOROLOGIA
   useEffect(() => {
     if (!location) {
       return
@@ -106,15 +177,167 @@ function Jogo() {
   }, [location])
 
 
-  // 3. COMEÇAR UMA NOVA PARTIDA
+  // 3. CONTROLAR O TECLADO E A PAUSA
+  useEffect(() => {
+    function handleKeyDown(event) {
+      const key = event.key.toLowerCase()
+
+      // ESC pausa ou retoma o jogo
+      if (key === 'escape') {
+        event.preventDefault()
+
+        if (estadoJogo === 'em-jogo') {
+          setEstadoJogo('pausa')
+        } else if (estadoJogo === 'pausa') {
+          setEstadoJogo('em-jogo')
+        }
+
+        return
+      }
+
+      const controlKeys = [
+        'w', 'a', 's', 'd',
+        'arrowup', 'arrowdown',
+        'arrowleft', 'arrowright'
+      ]
+
+      if (controlKeys.includes(key)) {
+        event.preventDefault()
+
+        if (controlMode === 'keyboard') {
+          pressedKeys.current[key] = true
+        }
+      }
+    }
+
+    function handleKeyUp(event) {
+      const key = event.key.toLowerCase()
+      pressedKeys.current[key] = false
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    window.addEventListener('keyup', handleKeyUp)
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown)
+      window.removeEventListener('keyup', handleKeyUp)
+
+      pressedKeys.current = {}
+    }
+
+  }, [estadoJogo, controlMode])
+
+
+  // 4. TEMPORIZADOR DA PARTIDA
+  useEffect(() => {
+    if (estadoJogo !== 'em-jogo') {
+      return
+    }
+
+    const timerId = setInterval(() => {
+      setRemainingTime((previousTime) => {
+        return Math.max(previousTime - 1, 0)
+      })
+    }, 1000)
+
+    return () => {
+      clearInterval(timerId)
+    }
+
+  }, [estadoJogo])
+
+
+  // 5. TERMINAR QUANDO OS CINCO MINUTOS ACABAREM
+  useEffect(() => {
+    if (estadoJogo === 'em-jogo' && remainingTime === 0) {
+      setEstadoJogo('fim')
+    }
+  }, [estadoJogo, remainingTime])
+
+
+  // 6. MOVIMENTO DO PLANADOR
+  useEffect(() => {
+    if (
+      estadoJogo !== 'em-jogo' ||
+      controlMode !== 'keyboard'
+    ) {
+      return
+    }
+
+    const movementId = setInterval(() => {
+      const keys = pressedKeys.current
+
+      const up = keys.w || keys.arrowup
+      const down = keys.s || keys.arrowdown
+
+      const left = keys.a || keys.arrowleft
+      const right = keys.d || keys.arrowright
+
+      // MOVIMENTO VERTICAL
+      if (up && !down) {
+        setAltitude((previous) => Math.min(previous + 1.2, 50))
+      } else if (down && !up) {
+        setAltitude((previous) => Math.max(previous - 1.2, -50))
+      } else {
+        setAltitude((previous) => {
+          return Math.abs(previous) < 0.2 ? 0 : previous * 0.94
+        })
+      }
+
+      // MOVIMENTO LATERAL
+      if (currentPhase.allowLateral) {
+        if (left && !right) {
+          setDirection((previous) => Math.max(previous - 1.2, -50))
+        } else if (right && !left) {
+          setDirection((previous) => Math.min(previous + 1.2, 50))
+        } else {
+          setDirection((previous) => {
+            return Math.abs(previous) < 0.2 ? 0 : previous * 0.94
+          })
+        }
+      } else {
+        //Nas fases sem movimento lateral, o planador regressa ao centro.
+        setDirection((previous) => {
+          return Math.abs(previous) < 0.2 ? 0 : previous * 0.90
+        })
+      }
+
+    }, 50)
+
+    return () => {
+      clearInterval(movementId)
+    }
+
+  }, [estadoJogo, controlMode, currentPhase.allowLateral])
+
+
+  // 7. COMEÇAR O VOO
+  function startFlight() {
+    setRemainingTime(300)
+    setScore(0)
+
+    setDirection(0)
+    setAltitude(0)
+
+    pressedKeys.current = {}
+
+    setEstadoJogo('em-jogo')
+  }
+
+
+  // 8. PREPARAR UMA NOVA PARTIDA
   function restartFlight() {
     setEstadoJogo('preparacao')
 
-    //Limpar os dados da partida anterior.
     setLocation(null)
     setWeather(null)
 
-    //Preparar um novo pedido à API.
+    setRemainingTime(300)
+    setScore(0)
+
+    setDirection(0)
+    setAltitude(0)
+
     setLoadingLocation(true)
     setLoadingWeather(false)
 
@@ -122,6 +345,7 @@ function Jogo() {
   }
 
 
+  
   // ECRÃ DE PREPARAÇÃO
   if (estadoJogo === 'preparacao') {
     return (
@@ -131,7 +355,9 @@ function Jogo() {
           <p>DELTA GLIDE</p>
           <h1>Preparar voo</h1>
 
-          <p>Modo de controlo: {modoTexto}</p>
+          <p>
+            Modo de controlo: <strong>{controlMode === 'keyboard' ? 'Teclado' : 'Câmara (a integrar)'}</strong>
+          </p>
 
           {loadingLocation && (
             <p>A escolher uma localização aleatória...</p>
@@ -143,7 +369,6 @@ function Jogo() {
 
               {location.source === 'fallback' ? (
                 <p className="weather-warning">
-                  Não foi possível obter uma localização aleatória.
                   A utilizar uma localização de reserva.
                 </p>
               ) : (
@@ -162,11 +387,11 @@ function Jogo() {
             <>
               {weather.source === 'fallback' ? (
                 <p className="weather-warning">
-                  A utilizar dados meteorológicos locais de reserva.
+                  Dados de reserva — ficheiro local.
                 </p>
               ) : (
                 <p className="weather-success">
-                  Meteorologia real carregada da Open-Meteo.
+                  Dados atuais — Open-Meteo.
                 </p>
               )}
 
@@ -218,9 +443,10 @@ function Jogo() {
                 loadingLocation ||
                 loadingWeather ||
                 !location ||
-                !weather
+                !weather ||
+                controlMode !== 'keyboard'
               }
-              onClick={() => setEstadoJogo('em-jogo')}
+              onClick={startFlight}
             >
               Iniciar voo
             </button>
@@ -231,6 +457,13 @@ function Jogo() {
 
           </div>
 
+          {controlMode !== 'keyboard' && (
+            <p className="game-flow-note">
+              Seleciona o modo Teclado nas definições.
+              Os controlos da câmara serão integrados mais tarde.
+            </p>
+          )}
+
         </Panel>
       </main>
     )
@@ -239,6 +472,13 @@ function Jogo() {
 
   // ECRÃ DE JOGO
   if (estadoJogo === 'em-jogo') {
+    const worldStyle = {
+      transform: `
+        translate(${-direction * 0.6}px, ${altitude * 0.25}px)
+        rotate(${-direction * 0.1}deg)
+      `
+    }
+
     return (
       <main className="game-flow-screen">
         <div className="game-flow-content">
@@ -247,12 +487,17 @@ function Jogo() {
 
             <div className="game-flow-hud-item">
               <span>PONTUAÇÃO</span>
-              <strong>0</strong>
+              <strong>{score}</strong>
             </div>
 
             <div className="game-flow-hud-item">
               <span>TEMPO</span>
-              <strong>00:00</strong>
+              <strong>{formattedTime}</strong>
+            </div>
+
+            <div className="game-flow-hud-item">
+              <span>FASE</span>
+              <strong>{currentPhase.name}</strong>
             </div>
 
             <div className="game-flow-hud-item">
@@ -262,19 +507,36 @@ function Jogo() {
 
           </div>
 
-          <div className="game-flow-scene">
-            <h2>Cenário de voo</h2>
+          <div className="game-flow-scene flight-scene">
 
-            <p>{location.name}</p>
+            <div
+              className="flight-world"
+              style={worldStyle}
+            >
+              <div className="flight-sun"></div>
+              <div className="flight-ground"></div>
+            </div>
 
-            <p>
-              Temperatura: {weather.temperature.toFixed(1)} °C
-            </p>
+            <div className="flight-scene-label">
+              <h2>{currentPhase.name}</h2>
 
-            <p>
-              Meteorologia: {weather.source === 'api' ? 'Real' : 'Dados de reserva'}
-            </p>
+              <p>{location.name}</p>
+
+              <p>Direção: {directionText}</p>
+              <p>Altitude: {altitudeText}</p>
+            </div>
+
           </div>
+
+          <p className="flight-controls-help">
+            W / ↑ Subir · S / ↓ Descer · A / ← Esquerda · D / → Direita · Esc Pausar
+          </p>
+
+          {!currentPhase.allowLateral && (
+            <p className="game-flow-note">
+              Nesta fase só podes controlar a altitude.
+            </p>
+          )}
 
           <div className="game-flow-actions">
 
@@ -306,8 +568,12 @@ function Jogo() {
       <main className="game-flow-screen">
         <Panel className="game-flow-panel">
 
-          <h1>Jogo pausado</h1>
-          <p>O teu voo está temporariamente suspenso.</p>
+          <h1>Voo pausado</h1>
+
+          <p>Tempo restante: {formattedTime}</p>
+          <p>Fase: {currentPhase.name}</p>
+
+          <p>Carrega em Esc ou utiliza o botão para retomar.</p>
 
           <div className="game-flow-actions">
 
@@ -341,7 +607,10 @@ function Jogo() {
 
           <p>DELTA GLIDE</p>
           <h1>Voo terminado</h1>
-          <p>Pontuação final: 0</p>
+
+          <p>Pontuação final: {score}</p>
+
+          <p>Localização: {location?.name}</p>
 
           <div className="game-flow-actions">
 
